@@ -23,7 +23,7 @@ void* threadfunc(void* thread_param)
           return thread_func_args;
          }
 
-        usleep((useconds_t)(thread_func_args->wait_to_release_ms*1000));
+        usleep((useconds_t)thread_func_args->wait_to_release_ms*1000);
         lock_status = pthread_mutex_unlock(thread_func_args->p_mutex);
         if (lock_status != 0) {
           ERROR_LOG("pthread_mutex_unlock failed with %d", lock_status); 
